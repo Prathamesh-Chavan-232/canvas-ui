@@ -6,28 +6,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 React contexts for cross-cutting concerns that need to be accessible across many components without prop-drilling.
 
-## ThemeContext
+## Theme
 
 `ThemeContext.tsx` exports:
 - `Theme` type: `"dark" | "light" | "system"`
 - `ThemeProviderState`: `{ theme: Theme; setTheme: (theme: Theme) => void }`
-- `ThemeProviderContext`: the React context (initial state: `{ theme: "system", setTheme: () => null }`)
+- `ThemeProviderContext`: the React context (default `undefined`, so `useTheme` throws outside a provider)
+- `THEME_STORAGE_KEY`: localStorage key (`"canvas-ui-theme"`, also hardcoded in the inline script in `index.html`)
 
-### Dark mode mechanism
+`ThemeProvider.tsx` (mounted in `main.tsx`) holds the theme state, persists it, and syncs the `data-theme` attribute on `:root`:
+- `"light"` / `"dark"` → sets `data-theme` to that value
+- `"system"` → removes the attribute; the `prefers-color-scheme` branch of `@custom-variant dark` in `src/index.css` takes over (live OS changes need no JS)
 
-Dark mode is toggled via the `data-theme="dark"` **attribute on `:root`**, not a CSS class. The CSS in `src/index.css` uses:
-
-```css
-:root[data-theme="dark"] { ... }
-```
-
-When implementing the ThemeProvider, `setTheme` should update `document.documentElement.dataset.theme`.
-
-### Current wiring gap
-
-`ThemeProviderContext` is defined and `useTheme` (in `hooks/`) consumes it, but **no ThemeProvider component exists yet** and it is **not mounted** in `main.tsx`. The next step is:
-1. Create a `ThemeProvider` component in this directory that wraps its children and manages `localStorage` + `document.documentElement.dataset.theme`.
-2. Mount it in `main.tsx` wrapping `<App />`.
+The provider lives in its own file (separate from the context) so the file only exports a component, which keeps React Fast Refresh working.
 
 ## Adding New Contexts
 

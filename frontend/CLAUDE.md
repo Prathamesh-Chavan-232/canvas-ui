@@ -55,7 +55,7 @@ Two parallel token layers exist in `src/index.css`:
 1. **Project design tokens** — the Canvas UI design system (`--text`, `--background`, `--primary`, `--secondary`, `--accent` and their numbered scales). These are the tokens that will be exposed to the builder for user customization.
 2. **shadcn/ui bridge tokens** — the `@theme {}` block maps shadcn-expected names (`--color-primary`, `--color-border`, etc.) to the project tokens.
 
-Dark mode switches via `[data-theme="dark"]` attribute on `:root` (not a CSS class). The `ThemeContext` + `useTheme` hook manage this. The ThemeProvider is not yet wired into `main.tsx`.
+Dark mode follows `prefers-color-scheme` by default; an explicit choice sets `data-theme="light" | "dark"` on `:root` (not a CSS class). Both are combined in the `@custom-variant dark` at the top of `src/index.css` — use `dark:` utilities or `@variant dark { }` in CSS, never a raw `[data-theme]` selector. `ThemeProvider` (`src/contexts/ThemeProvider.tsx`, wired in `main.tsx`) stores the choice in localStorage (`canvas-ui-theme`); "system" removes the attribute. An inline script in `index.html` applies the saved theme before first paint. `ThemeToggle` in `components/common/` is the switcher.
 
 ## Module Map
 

@@ -1,5 +1,6 @@
 import { Link, Outlet } from "react-router";
 import { Button } from "../ui/button";
+import ThemeToggle from "@/components/common/ThemeToggle";
 
 export default function Layout() {
   return (
@@ -9,13 +10,14 @@ export default function Layout() {
           <Link to="/" className="font-bold text-xl">
             Site Builder
           </Link>
-          <nav className="space-x-4">
+          <nav className="flex items-center gap-4">
             <Button variant="ghost" asChild>
               <Link to="/">Dashboard</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link to="/settings">Settings</Link>
             </Button>
+            <ThemeToggle />
           </nav>
         </div>
       </header>

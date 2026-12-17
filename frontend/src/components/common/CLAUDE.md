@@ -11,7 +11,7 @@ App-specific shared components. Unlike `ui/`, everything here is owned code — 
 ### `Layout.tsx`
 
 The persistent shell for all standard routes (Dashboard, Projects, Templates, Components, Settings). Renders:
-- Top navbar: logo ("Site Builder") links to `/`, ghost buttons for Dashboard and Settings
+- Top navbar: logo ("Site Builder") links to `/`, ghost buttons for Dashboard and Settings, and the `ThemeToggle`
 - `<Outlet />` for child route content
 
 `SiteBuilder` is intentionally **excluded** from this layout. The builder route is defined as a sibling (not a child) of the `Layout` route in `routes.tsx` so it gets a full-screen, chrome-free experience.
@@ -27,6 +27,10 @@ interface AddDialogProps {
 ```
 
 The dialog manages its own `newItemName` state internally and resets on submit. The trigger is a full-width Button. Use this wherever the user needs to create a named resource (a page, component, project, etc.).
+
+### `ThemeToggle.tsx`
+
+Icon-button dropdown (Light / Dark / System) that calls `useTheme().setTheme`. Rendered in the `Layout` navbar.
 
 ## Planned Builder Components
 
